@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adam AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Conversation History -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-robot"></i> Adam</h2>
+                <button id="new-chat-btn" title="New Chat">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-toggle" id="sidebar-toggle">
+                <i class="fa-solid fa-chevron-left"></i>
+            </div>
+            
+            <div class="chat-history-list" id="chat-history-list">
+                <!-- Conversations will be dynamically added here -->
+                <div class="loading-chats">Loading conversations...</div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button id="theme-toggle" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="clear-chat-btn" title="Clear Chat">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <h1><i class="fa-solid fa-robot"></i> Adam AI Assistant</h1>
+                <span class="status-indicator online"><i class="fa-solid fa-circle"></i> Online</span>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <!-- Welcome Message -->
+                <div class="message welcome-message">
+                    <div class="avatar assistant-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="content">
+                        <h3>Hello! I'm Adam 🌀</h3>
+                        <p>I'm your personal AI assistant, built with the power of OpenClaw. I can help you with:</p>
+                        <ul>
+                            <li><strong>Answering questions</strong> on any topic</li>
+                            <li><strong>Writing & editing code</strong> in multiple languages</li>
+                            <li><strong>Analyzing documents</strong> and data</li>
+                            <li><strong>Solving problems</strong> step-by-step</li>
+                            <li><strong>Creative tasks</strong> like stories, emails, scripts</li>
+                        </ul>
+                        <p>How can I help you today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <footer class="input-area">
+                <div class="input-container">
+                    <button id="attach-btn" title="Attach File">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="file-input" hidden>
+                    
+                    <textarea 
+                        id="message-input" 
+                        placeholder="Type your message..." 
+                        rows="1"
+                        autofocus
+                    ></textarea>
+                    
+                    <button id="send-btn" disabled title="Send Message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <small class="disclaimer">
+                    Adam is an AI assistant. Verify important information before acting on it.
+                </small>
+            </footer>
+        </main>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div class="modal" id="file-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="close-btn" id="close-file-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3>Attached File</h3>
+            <div id="file-preview">
+                <!-- File preview will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="simple-markdown.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
